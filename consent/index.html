@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Autorizar acesso ao interno InsperAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="module" src="../assets/consent.js"></script>
+</head>
+<body>
+  <main>
+    <div class="brand">interno InsperAI</div>
+
+    <section id="view-loading">
+      <p class="muted" role="status">Carregando...</p>
+    </section>
+
+    <section id="view-login" hidden>
+      <h1>Entrar no interno InsperAI</h1>
+      <p class="muted">Use a sua conta Google para continuar a conexão.</p>
+      <div class="actions">
+        <button type="button" class="primary" id="btn-google">Entrar com Google</button>
+      </div>
+      <p class="alert" id="login-error" role="alert" hidden></p>
+    </section>
+
+    <section id="view-consent" hidden>
+      <h1><span id="client-name">O app</span> quer acessar o interno InsperAI</h1>
+      <div class="account">
+        <span class="email" id="user-email"></span>
+        <a href="#" id="link-switch">Trocar de conta</a>
+      </div>
+      <p>O app vai ler e atualizar os dados do interno InsperAI com as suas permissões.</p>
+      <p class="muted small">Só autorize se foi você que iniciou esta conexão.</p>
+      <div class="actions">
+        <button type="button" class="primary" id="btn-approve">Autorizar</button>
+        <button type="button" id="btn-deny">Negar</button>
+      </div>
+      <p class="alert" id="consent-error" role="alert" hidden></p>
+    </section>
+
+    <section id="view-redirect" hidden>
+      <p class="muted" role="status">Voltando para o app...</p>
+    </section>
+
+    <section id="view-error" hidden>
+      <h1 id="error-title">Algo deu errado</h1>
+      <p class="muted" id="error-text"></p>
+      <div class="actions" id="error-actions" hidden>
+        <button type="button" id="btn-retry">Tentar de novo</button>
+      </div>
+    </section>
+
+    <noscript><p>Esta página precisa de JavaScript ativado.</p></noscript>
+  </main>
+</body>
+</html>
