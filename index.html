@@ -4,26 +4,140 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Login do conector interno InsperAI</title>
+  <title>Como entrar no interno InsperAI pelo Claude</title>
+  <meta name="theme-color" content="#F7F9FC">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/marca/simbolo-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/marca/simbolo-192.png">
+  <link rel="apple-touch-icon" href="assets/marca/icone-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <main>
-    <div class="brand">interno InsperAI</div>
-    <h1>Página de login do conector</h1>
-    <p class="muted">Esta página é aberta pelo Claude quando você conecta o interno InsperAI. Aqui você entra com a sua conta Google e autoriza o acesso.</p>
+  <main class="guia">
+    <header class="topo">
+      <img class="logo" src="assets/marca/logo-completo.png" width="867" height="900" alt="Insper AI">
+      <div>
+        <h1>Como entrar no interno InsperAI pelo Claude</h1>
+        <p class="lead">Pelo chat do Claude, você vê e atualiza os seus dados de membro da Insper AI.</p>
+      </div>
+    </header>
 
-    <p><strong>Como adicionar o conector no Claude</strong></p>
-    <ol>
-      <li>Abra Configurações &gt; Conectores e clique em adicionar conector personalizado.</li>
-      <li>Dê o nome <strong>interno InsperAI</strong> e cole esta URL:
-        <code class="url">https://nsxlbbgqugaliagdqzvt.supabase.co/functions/v1/mcp</code>
-      </li>
-      <li>Clique em conectar. Esta página vai abrir para você entrar com o Google e autorizar.</li>
-    </ol>
+    <section class="bloco destaque" aria-labelledby="t-endereco">
+      <span class="rotulo" id="t-endereco">Endereço do conector</span>
+      <div class="copiar">
+        <span class="valor" id="url-conector">https://nsxlbbgqugaliagdqzvt.supabase.co/functions/v1/mcp</span>
+        <button type="button" class="primary" data-copiar="url-conector">Copiar</button>
+      </div>
+      <p class="small muted">Você vai colar esse endereço no passo 2.</p>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-passos">
+      <h2 id="t-passos">Passo a passo</h2>
+      <p class="small muted">Faça no claude.ai, pelo navegador. O conector adicionado lá aparece também no app do computador e no celular.</p>
+      <ol class="passos">
+        <li>
+          <h3>Abra os conectores</h3>
+          <p>Em <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>, vá em <strong>Configurações &gt; Conectores</strong> e clique em <strong>Adicionar conector personalizado</strong>.</p>
+          <p class="nota">Em inglês: Settings &gt; Connectors &gt; Add custom connector.</p>
+        </li>
+        <li>
+          <h3>Preencha nome e URL</h3>
+          <p>Nome: <strong>interno InsperAI</strong>. URL: cole o endereço acima. Clique em <strong>Adicionar</strong>.</p>
+        </li>
+        <li>
+          <h3>Conecte e entre com o Google</h3>
+          <p>Clique em <strong>Conectar</strong>. Abre a página de login do interno. Entre com o Google usando o e-mail cadastrado na Insper AI (Gmail ou e-mail Insper). Depois, aprove o acesso.</p>
+          <p class="nota">Se o Google mostrar o aviso de app não verificado, clique em Continuar. O app é da própria Insper AI e está em fase de testes.</p>
+        </li>
+        <li>
+          <h3>Ative o conector na conversa</h3>
+          <p>Em uma conversa, ative o conector no menu de ferramentas e peça: <strong>"mostre meus dados"</strong>.</p>
+        </li>
+        <li>
+          <h3>Complete ou atualize seus dados</h3>
+          <p>Se faltar algum dado, o Claude pergunta ali mesmo no chat. Você responde, ele mostra um resumo e só grava depois que você confirmar.</p>
+          <ul class="exemplos" aria-label="Exemplos de pedidos">
+            <li>"atualize meu semestre para 4"</li>
+            <li>"coloque meu GitHub"</li>
+            <li>"quem é da diretoria neste semestre?"</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-planilha">
+      <h2 id="t-planilha">Planilha no Drive</h2>
+      <p>A planilha <strong>Membros (cópia do Supabase)</strong> fica na pasta <strong>Entidade</strong> do Drive da Insper AI.</p>
+      <p>Ela é só leitura. Atualiza sozinha logo depois de cada mudança feita pelo chat e uma vez por dia. Para mudar um dado, use o chat, não a planilha.</p>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-code">
+      <h2 id="t-code">Usa o Claude Code?</h2>
+      <p>Rode este comando no terminal:</p>
+      <div class="copiar">
+        <span class="valor" id="cmd-code">claude mcp add --transport http interno https://nsxlbbgqugaliagdqzvt.supabase.co/functions/v1/mcp</span>
+        <button type="button" data-copiar="cmd-code">Copiar</button>
+      </div>
+      <p>Depois, rode <code>/mcp</code> no Claude Code para entrar.</p>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-erro">
+      <h2 id="t-erro">Algo deu errado?</h2>
+      <dl class="duvidas">
+        <dt>"Meu login não está ligado a um membro"</dt>
+        <dd>Peça a alguém da diretoria do semestre para adicionar você com o e-mail que você usa para entrar. Depois, desconecte e conecte de novo.</dd>
+        <dt>O Google não me deixa entrar</dt>
+        <dd>Seu e-mail precisa estar liberado na fase de testes. Fale com a Diretoria Acadêmica.</dd>
+        <dt>O que o Claude pode ver?</dt>
+        <dd>Só os dados dos membros da Insper AI. Cada pessoa só altera os próprios dados.</dd>
+      </dl>
+    </section>
+
+    <footer class="rodape">Insper AI · interno InsperAI</footer>
   </main>
+
+  <script>
+    (function () {
+      function copiarTexto(texto) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(texto);
+        }
+        return new Promise(function (resolve, reject) {
+          var area = document.createElement('textarea');
+          area.value = texto;
+          area.setAttribute('readonly', '');
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          var ok = false;
+          try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+          document.body.removeChild(area);
+          ok ? resolve() : reject(new Error('copy'));
+        });
+      }
+
+      document.querySelectorAll('[data-copiar]').forEach(function (botao) {
+        var timer;
+        botao.addEventListener('click', function () {
+          var alvo = document.getElementById(botao.getAttribute('data-copiar'));
+          copiarTexto(alvo.textContent.trim()).then(function () {
+            botao.textContent = 'Copiado';
+            botao.classList.add('copiado');
+          }, function () {
+            botao.textContent = 'Selecione e copie';
+          }).then(function () {
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+              botao.textContent = 'Copiar';
+              botao.classList.remove('copiado');
+            }, 2000);
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

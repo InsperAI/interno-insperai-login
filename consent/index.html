@@ -5,16 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
-  <title>Autorizar acesso ao interno InsperAI</title>
+  <title>Entrar no interno InsperAI</title>
+  <meta name="theme-color" content="#F7F9FC">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/marca/simbolo-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/marca/simbolo-192.png">
+  <link rel="apple-touch-icon" href="../assets/marca/icone-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap">
   <link rel="stylesheet" href="../assets/style.css">
   <script type="module" src="../assets/consent.js"></script>
 </head>
-<body>
-  <main>
-    <div class="brand">interno InsperAI</div>
+<body class="pagina-consent">
+  <main class="cartao">
+    <div class="marca">
+      <img src="../assets/marca/logo-completo.png" alt="Insper AI">
+      <span class="marca-nome">interno InsperAI</span>
+    </div>
 
     <section id="view-loading">
       <p class="muted" role="status">Carregando...</p>
@@ -22,7 +29,7 @@
 
     <section id="view-login" hidden>
       <h1>Entrar no interno InsperAI</h1>
-      <p class="muted">Use a sua conta Google para continuar a conexão.</p>
+      <p class="muted">Use o Google com o e-mail cadastrado na Insper AI (Gmail ou e-mail Insper).</p>
       <div class="actions">
         <button type="button" class="primary" id="btn-google">Entrar com Google</button>
       </div>
@@ -35,11 +42,15 @@
         <span class="email" id="user-email"></span>
         <a href="#" id="link-switch">Trocar de conta</a>
       </div>
-      <p>O app vai ler e atualizar os dados do interno InsperAI com as suas permissões.</p>
-      <p class="muted small">Só autorize se foi você que iniciou esta conexão.</p>
+      <p>Se você permitir, ele vai poder:</p>
+      <ul class="permissoes">
+        <li>ler os dados dos membros da Insper AI;</li>
+        <li>atualizar os seus próprios dados.</li>
+      </ul>
+      <p class="muted small">Só permita se foi você que começou esta conexão.</p>
       <div class="actions">
-        <button type="button" class="primary" id="btn-approve">Autorizar</button>
-        <button type="button" id="btn-deny">Negar</button>
+        <button type="button" class="primary" id="btn-approve">Permitir</button>
+        <button type="button" id="btn-deny">Recusar</button>
       </div>
       <p class="alert" id="consent-error" role="alert" hidden></p>
     </section>

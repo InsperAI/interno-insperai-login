@@ -5,16 +5,17 @@ https://insperai.github.io/interno-insperai-login/ .
 
 O servidor de autorização é o OAuth 2.1 Server do Supabase. Quando alguém conecta o interno InsperAI no
 Claude, o Supabase manda a pessoa para `/consent?authorization_id=...`. Lá ela entra com o Google e escolhe
-**Autorizar** ou **Negar**.
+**Permitir** ou **Recusar**.
 
 Site estático, sem etapa de build: HTML, CSS e JS puros. A única biblioteca é a `@supabase/supabase-js`
 (versão fixa, carregada do jsDelivr).
 
 ## Arquivos
 
-- `index.html`: explica a página e como adicionar o conector no Claude.
+- `index.html`: passo a passo para entrar no interno InsperAI pelo Claude (conector, Claude Code, planilha, problemas comuns).
 - `consent/index.html` e `assets/consent.js`: login com Google e tela de consentimento.
-- `assets/style.css`: estilo (claro e escuro).
+- `assets/style.css`: estilo compartilhado pelas duas páginas (cores da marca, Poppins e Inter).
+- `assets/marca/`: logo e ícones. Vêm do logo oficial da Insper AI (Comunicação/Logos/logo-com-margem.png), recortado e com fundo transparente.
 - `.nojekyll`: o GitHub Pages publica os arquivos como estão, sem Jekyll.
 
 ## Sem segredos

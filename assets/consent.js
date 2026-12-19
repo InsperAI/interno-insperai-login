@@ -152,13 +152,13 @@ async function main() {
     deny.disabled = true;
     setAlert('consent-error', '');
     (action === 'approve' ? approve : deny).textContent =
-      action === 'approve' ? 'Autorizando...' : 'Negando...';
+      action === 'approve' ? 'Permitindo...' : 'Recusando...';
 
     const reset = () => {
       approve.disabled = false;
       deny.disabled = false;
-      approve.textContent = 'Autorizar';
-      deny.textContent = 'Negar';
+      approve.textContent = 'Permitir';
+      deny.textContent = 'Recusar';
     };
 
     try {
